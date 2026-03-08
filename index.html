@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Lis</title>
+    <!-- Importamos fuentes elegantes -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+        font-family: 'Montserrat', sans-serif;
+        overflow: hidden;
+        color: #880e4f;
+      }
+
+      .container {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.25);
+        padding: 2.5rem;
+        border-radius: 30px;
+        box-shadow: 0 15px 35px rgba(216, 27, 96, 0.2);
+        backdrop-filter: blur(8px);
+        z-index: 10;
+        max-width: 90%;
+        width: 450px;
+        border: 1px solid rgba(240, 98, 146, 0.3);
+        padding: 15px;
+      }
+
+      h1 {
+        font-weight: 300;
+        color: #ad1457;
+      }
+
+      /* Palabra "Mujer" con fuente diferente */
+      .elegante {
+        font-family: 'Great Vibes', cursive;
+        font-size: 3.5rem;
+        color: #d81b60;
+        display: inline-block;
+        margin-top: 10px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+      }
+
+      .btn-reveal {
+        background: #ec407a;
+        color: white;
+        border: none;
+        padding: 18px 35px;
+        font-size: 1.1rem;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(236, 64, 122, 0.4);
+        transition: all 0.3s ease;
+      }
+
+      .btn-reveal:hover {
+        background: #d81b60;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(236, 64, 122, 0.5);
+      }
+
+      /* Contenedor de las diapositivas */
+      #slideshow-container {
+        display: none;
+        position: relative;
+        height: 520px;
+        width: 100%;
+      }
+
+      .slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .slide.active {
+        opacity: 1;
+        z-index: 2;
+      }
+
+      /* Estilo Polaroid */
+      .polaroid {
+        background: white;
+        padding: 12px 12px 40px 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        max-width: 300px;
+        border-radius: 2px;
+      }
+
+      .polaroid img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .polaroid-text {
+        font-family: 'Great Vibes', cursive;
+        font-size: 1.8rem;
+        margin-top: 20px;
+        color: #444;
+      }
+
+      /* Rotaciones suaves */
+      #slide2,
+      #slide4,
+      #slide6,
+      #slide8,
+      #slide10,
+      #slide12 {
+        .polaroid {
+          transform: rotate(-3deg);
+        }
+      }
+      #slide3,
+      #slide5,
+      #slide7,
+      #slide9,
+      #slide11,
+      #slide13 {
+        .polaroid {
+          transform: rotate(3deg);
+        }
+      }
+
+      /* Corazones */
+      .heart {
+        position: fixed;
+        top: -10%;
+        z-index: 1;
+        user-select: none;
+        pointer-events: none;
+        animation: fall linear forwards;
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Música de fondo (Asegúrate de tener musica.mp3 en la misma carpeta) -->
+    <audio id="background-music" src="musica.mp3" preload="auto"></audio>
+
+    <div class="container">
+      <div id="intro">
+        <h1>Para el amor de mi corazón...</h1>
+        <p>He preparado algo especial para ti.</p>
+        <button class="btn-reveal" onclick="startExperience()">
+          Abrir mi corazón ❤️
+        </button>
+      </div>
+
+      <div id="slideshow-container">
+        <!-- Mensaje Inicial -->
+        <div class="slide" id="slide1">
+          <p style="font-size: 1.4rem">Feliz día de la</p>
+          <span class="elegante">Mujer</span>
+          <p style="margin-top: 20px; padding: 0 20px">
+            Para aquella que me da fuerzas para seguir adelante, me enorgullece
+            y me enloquece con locura el tenerte.
+          </p>
+        </div>
+
+        <!-- Foto 1 -->
+        <div class="slide" id="slide2">
+          <div class="polaroid">
+            <img src="IMG_6484.jpg" />
+            <div class="polaroid-text">
+              Gracias por permitirme estar a tu lado
+            </div>
+          </div>
+        </div>
+
+        <!-- Foto 2 -->
+        <div class="slide" id="slide3">
+          <div class="polaroid">
+            <img src="IMG_6656.jpg" />
+            <div class="polaroid-text">Gracias por demostrarme tu amor</div>
+          </div>
+        </div>
+
+        <!-- Foto 3 -->
+        <div class="slide" id="slide4">
+          <div class="polaroid">
+            <img src="IMG_6433.jpg" />
+            <div class="polaroid-text">
+              Gracias por permiterte acompañarte en tus locuras
+            </div>
+          </div>
+        </div>
+
+        <div class="slide" id="slide5">
+          <div class="polaroid">
+            <img src="2.jpg" />
+            <div class="polaroid-text">Gracias por tu complicidad</div>
+          </div>
+        </div>
+
+        <div class="slide" id="slide6">
+          <div class="polaroid">
+            <img src="3.jpg" />
+            <div class="polaroid-text">
+              Gracias por darme la mano y entenderme
+            </div>
+          </div>
+        </div>
+
+        <div class="slide" id="slide7">
+          <div class="polaroid">
+            <img src="4.jpg" />
+            <div class="polaroid-text">Gracias por acompañarme</div>
+          </div>
+        </div>
+
+        <div class="slide" id="slide8">
+          <div class="polaroid">
+            <img src="5.jpg" />
+            <div class="polaroid-text">Gracias por querer verme feliz</div>
+          </div>
+        </div>
+
+        <div class="slide" id="slide9">
+          <div class="polaroid">
+            <img src="6.jpg" />
+            <div class="polaroid-text">
+              Gracias por ser mi compañera de vida
+            </div>
+          </div>
+        </div>
+
+        <div class="slide" id="slide10">
+          <div class="polaroid">
+            <img src="8.jpg" />
+            <div class="polaroid-text">Gracias por estar cerca de mi</div>
+          </div>
+        </div>
+
+        <div class="slide" id="slide11">
+          <div class="polaroid">
+            <img src="9.jpg" />
+            <div class="polaroid-text">Gracias por transmitirme tu amor</div>
+          </div>
+        </div>
+
+        <div class="slide" id="slide12">
+          <div class="polaroid">
+            <img src="10.jpg" />
+            <div class="polaroid-text">Gracias por más salidas juntos</div>
+          </div>
+        </div>
+
+        <div class="slide" id="slide13">
+          <div class="polaroid">
+            <img src="11.jpg" />
+            <div class="polaroid-text">
+              Gracias por hoy ser la mujer que Dios puso en mi camino y pronto
+              mi compañera de vida.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let currentSlideIndex = 0;
+      let allSlides;
+
+      function startExperience() {
+        // Reproducir música
+        const audio = document.getElementById('background-music');
+        audio
+          .play()
+          .catch((e) => console.log('El navegador bloqueó el audio inicial'));
+
+        // Cambiar interfaz
+        document.getElementById('intro').style.display = 'none';
+        document.getElementById('slideshow-container').style.display = 'block';
+
+        allSlides = document.querySelectorAll('.slide');
+        allSlides[0].classList.add('active');
+
+        // Lluvia de corazones
+        setInterval(createHeart, 400);
+        setInterval(showNextSlide, 5000);
+      }
+
+      function showNextSlide() {
+        // Quitamos la clase 'active' de la foto actual (la oculta con la transición CSS)
+        allSlides[currentSlideIndex].classList.remove('active');
+
+        // Calculamos el índice de la siguiente foto usando el operador módulo (%)
+        // Esto hace que si currentSlideIndex + 1 es igual al número total de fotos,
+        // el resultado sea 0, volviendo al principio.
+        currentSlideIndex = (currentSlideIndex + 1) % allSlides.length;
+
+        // Añadimos la clase 'active' a la nueva foto (la muestra)
+        allSlides[currentSlideIndex].classList.add('active');
+      }
+
+      function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        const types = ['❤️', '💖', '✨', '💕', '🌹'];
+        heart.innerText = types[Math.floor(Math.random() * types.length)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+        const duration = Math.random() * 3 + 3;
+        heart.style.animationDuration = duration + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), duration * 1000);
+      }
+    </script>
+  </body>
+</html>
